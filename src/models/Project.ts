@@ -6,7 +6,7 @@ export interface Project {
     techStack: string[];
     link?: string;
     color: string;
-    image: string;
+    image?: string;
     createdAt: Date;
     updatedAt: Date;
 }

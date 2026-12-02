@@ -7,18 +7,16 @@ import emosque from '../assets/emosque.png';
 import siop from '../assets/siop.jpg';
 
   export const projects: Project[] = [
-    {
-      id: '1',
-      purpose : ['freelance' , 'research', 'Web Developer'],
-      name: 'Comparative',
-      description: 'Comparative writing with ai correction',
-      techStack: ['Laravel', 'Blade', 'PHP', 'Tailwind CSS'],
-      link: 'https://nyln.biz.id/',
-      color: '#8b5cf6',
-      image: comparative,
-      createdAt: new Date('2025-08-23'),
-      updatedAt: new Date('2025-08-25'),
-    },
+  {
+    id: '7',
+    purpose: ['project'],
+    name: 'DBKlik',
+    description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
+    techStack: [],
+    color: '#6366f1',
+    createdAt: new Date('2026-12-02'),
+    updatedAt: new Date('2026-12-02'),
+  },
   {
     id: '2',
     purpose: ['Internship', 'Mobile Developer'],
@@ -28,6 +26,18 @@ import siop from '../assets/siop.jpg';
     link: 'https://play.google.com/store/apps/details?id=id.go.jatimprov.portal&pcampaignid=web_share',
     color: '#06b6d4',
     image: majadigi,
+    createdAt: new Date('2025-08-23'),
+    updatedAt: new Date('2025-08-25'),
+  },
+  {
+    id: '1',
+    purpose : ['freelance' , 'research', 'Web Developer'],
+    name: 'Comparative',
+    description: 'Comparative writing with ai correction',
+    techStack: ['Laravel', 'Blade', 'PHP', 'Tailwind CSS'],
+    link: 'https://nyln.biz.id/',
+    color: '#8b5cf6',
+    image: comparative,
     createdAt: new Date('2025-08-23'),
     updatedAt: new Date('2025-08-25'),
   },
@@ -78,5 +88,5 @@ import siop from '../assets/siop.jpg';
     image: siop,
     createdAt: new Date('2025-08-25'),
     updatedAt: new Date('2025-08-25'),
-  }
+  },
 ];

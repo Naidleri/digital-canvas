@@ -135,7 +135,7 @@ const ProjectSection = () => {
           return (
             <div
               key={card.id}
-              className={`w-80 h-96 cursor-pointer transition-all duration-700 ease-out flex ${
+              className={`w-80 h-96 ${card.link ? 'cursor-pointer' : 'cursor-default'} transition-all duration-700 ease-out flex ${
                 isAnimated 
                   ? 'opacity-100 translate-y-0' 
                   : 'opacity-0 translate-y-12'
@@ -146,7 +146,9 @@ const ProjectSection = () => {
               }}
               onMouseEnter={() => setHoveredCard(card.id)}
               onMouseLeave={() => setHoveredCard(null)}
-              onClick={() => window.open(card.link, '_blank')}
+              onClick={() => {
+                if (card.link) window.open(card.link, '_blank', 'noopener,noreferrer');
+              }}
             >
               <div
                 className={`w-full h-full flex flex-col rounded-3xl overflow-hidden border-2 transition-all duration-500 ${
@@ -205,11 +207,21 @@ const ProjectSection = () => {
                   <div className="flex-grow" />
 
                   <div className="mt-4 w-full h-48 rounded-2xl relative overflow-hidden transition-all duration-700">
-                    <img
-                      src={card.image}
-                      alt={card.name}
-                      className="w-full h-full object-cover"
-                    />
+                    {card.image ? (
+                      <img
+                        src={card.image}
+                        alt={card.name}
+                        className="w-full h-full object-cover"
+                      />
+                    ) : (
+                      <div
+                        className="w-full h-full"
+                        style={{
+                          background: `linear-gradient(135deg, ${card.color}40, ${card.color}15)`,
+                        }}
+                        aria-label={`${card.name} preview coming soon`}
+                      />
+                    )}
 
                     <div
                       className="absolute w-24 h-24 rounded-full transition-all duration-1000 opacity-80"
@@ -246,7 +258,7 @@ const ProjectSection = () => {
                         </div>
                         {isHovered && (
                           <div className="text-white/90 text-xs font-medium mt-2 animate-pulse">
-                            Click to view project
+                            {card.link ? 'Click to view project' : 'Details coming soon'}
                           </div>
                         )}
                       </div>
