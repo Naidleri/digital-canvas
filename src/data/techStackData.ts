@@ -1,4 +1,4 @@
-import { TechStackData, PhysicsConfig } from '../models/TechStack';
+import type { TechStackData } from '../models/TechStack';
 
 export const techStackData: TechStackData = {
   react: { 
@@ -121,41 +121,3 @@ export const techStackData: TechStackData = {
     description: 'Git repository hosting and collaboration platform. Managing code versions, collaborating with teams, and maintaining project documentation.'
   }
 };
-
-export const physicsConfig: PhysicsConfig = {
-  damping: 0.8,
-  airResistance: 0.99,
-  maxVelocity: 15,
-  minRadius: 40,
-  maxRadius: 60,
-  collisionDamping: 0.8
-};
-
-export const canvasConfig = {
-  defaultWidth: 800,
-  defaultHeight: 600,
-  backgroundColor: '#ffffff',
-  gridColor: '#f3f4f6',
-  shadowColor: 'rgba(0, 0, 0, 0.1)',
-  shadowOffset: { x: 3, y: 3 }
-};
-
-export const categoryColors: Record<string, string> = {
-  'Frontend': '#3b82f6',
-  'Language': '#10b981', 
-  'Styling': '#06b6d4',
-  'Mobile': '#8b5cf6',
-  'Backend': '#ef4444',
-  'API Testing': '#f59e0b',
-  'Design': '#ec4899',
-  'Version Control': '#6b7280'
-};
-
-export const bubblePatterns = {
-  circle: 'circle',
-  spiral: 'spiral', 
-  random: 'random',
-  grid: 'grid'
-} as const;
-
-export type BubblePattern = keyof typeof bubblePatterns;
