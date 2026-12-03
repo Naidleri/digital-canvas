@@ -3,14 +3,18 @@ import { useEffect, useState } from 'react';
 import InteractiveHarisSection from "./components/Interactive/InteractiveSection";
 import HeroSection from "./components/Hero/HeroSection";
 import ProjectSection from "./components/Projects/ProjectSetion";
+import ProjectDetailPage from './components/Projects/ProjectDetailPage';
 import TechStackSection from './components/Tech/TechStackSection';
 import Footer from './components/Footer/footerSection';
 import GlassNav, { GlassNavMobile } from './components/fragments/GlassNav';
 import LoadingScreen from './components/fragments/LoadingScreen';
+import { projects } from './data/Project';
+import type { Project } from './models/Project';
 
 const App: React.FC = () => {
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [isExiting, setIsExiting] = useState<boolean>(false);
+  const [pathname, setPathname] = useState(window.location.pathname);
 
   useEffect(() => {
     document.documentElement.style.scrollBehavior = 'smooth';
@@ -19,6 +23,35 @@ const App: React.FC = () => {
       document.documentElement.style.scrollBehavior = 'auto';
     };
   }, []);
+
+  useEffect(() => {
+    const handlePopState = () => setPathname(window.location.pathname);
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
+  useEffect(() => {
+    if (isLoading) return;
+
+    requestAnimationFrame(() => {
+      if (window.location.hash) {
+        document.getElementById(window.location.hash.slice(1))?.scrollIntoView();
+      } else {
+        window.scrollTo(0, 0);
+      }
+    });
+  }, [isLoading, pathname]);
+
+  const navigate = (path: string) => {
+    window.history.pushState(null, '', path);
+    setPathname(window.location.pathname);
+  };
+
+  const handleProjectSelect = (project: Project) => {
+    navigate(`/projects/${encodeURIComponent(project.id)}`);
+  };
+
+  const handleBackToProjects = () => navigate('/#projects');
 
   const handleLoadingComplete = (): void => {
     setIsExiting(true);
@@ -36,6 +69,17 @@ const App: React.FC = () => {
     );
   }
 
+  if (pathname.startsWith('/projects/')) {
+    const projectId = pathname.match(/^\/projects\/([^/]+)\/?$/)?.[1];
+    const project = projects.find((item) => item.id === projectId);
+
+    return (
+      <div className="min-h-screen">
+        <ProjectDetailPage project={project} onBack={handleBackToProjects} />
+      </div>
+    );
+  }
+
   return (
     <div className="overflow-x-hidden animate-slideInFromBottom">
       <div id='interactive'>
@@ -45,7 +89,7 @@ const App: React.FC = () => {
         <HeroSection />
       </div>
       <div id='projects'>
-        <ProjectSection />
+        <ProjectSection onProjectSelect={handleProjectSelect} />
       </div>
       <div id='tech'>
         <TechStackSection />

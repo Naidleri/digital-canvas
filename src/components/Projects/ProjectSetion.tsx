@@ -2,6 +2,10 @@ import { useState, useEffect, useRef } from 'react';
 import { projects } from '../../data/Project';
 import type { Project } from '../../models/Project';
 
+interface ProjectSectionProps {
+  onProjectSelect: (project: Project) => void;
+}
+
 interface FloatingProject extends Project {
   col: number;
   row: number;
@@ -11,7 +15,7 @@ interface FloatingProject extends Project {
   animationDelay: number;
 }
 
-const ProjectSection = () => {
+const ProjectSection = ({ onProjectSelect }: ProjectSectionProps) => {
   const [floatingCards, setFloatingCards] = useState<FloatingProject[]>([]);
   const [hoveredCard, setHoveredCard] = useState<string | null>(null);
   const [hasAnimated, setHasAnimated] = useState(false);
@@ -134,8 +138,10 @@ const ProjectSection = () => {
 
           return (
             <div
+              role="button"
+              tabIndex={0}
               key={card.id}
-              className={`w-80 h-96 ${card.link ? 'cursor-pointer' : 'cursor-default'} transition-all duration-700 ease-out flex ${
+              className={`w-80 h-96 cursor-pointer text-left transition-all duration-700 ease-out flex focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-500 ${
                 isAnimated 
                   ? 'opacity-100 translate-y-0' 
                   : 'opacity-0 translate-y-12'
@@ -144,10 +150,15 @@ const ProjectSection = () => {
                 transform: `${getCardTransform(card)} ${!isAnimated ? 'translateY(48px)' : 'translateY(0px)'}`,
                 transitionTimingFunction: 'cubic-bezier(0.175, 0.885, 0.32, 1.275)',
               }}
+              aria-label={`View ${card.name} project details`}
               onMouseEnter={() => setHoveredCard(card.id)}
               onMouseLeave={() => setHoveredCard(null)}
-              onClick={() => {
-                if (card.link) window.open(card.link, '_blank', 'noopener,noreferrer');
+              onClick={() => onProjectSelect(card)}
+              onKeyDown={(event) => {
+                if (event.key === 'Enter' || event.key === ' ') {
+                  event.preventDefault();
+                  onProjectSelect(card);
+                }
               }}
             >
               <div
@@ -258,7 +269,7 @@ const ProjectSection = () => {
                         </div>
                         {isHovered && (
                           <div className="text-white/90 text-xs font-medium mt-2 animate-pulse">
-                            {card.link ? 'Click to view project' : 'Details coming soon'}
+                            View project details
                           </div>
                         )}
                       </div>
