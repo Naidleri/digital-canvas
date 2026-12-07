@@ -6,6 +6,9 @@ import bizzatrip from '../assets/bizzatrip.png';
 import emosque from '../assets/emosque.png';
 import siop from '../assets/siop.jpg';
 import dbklik from '../assets/dbklik.PNG?url';
+import dbklikScreen0 from '../assets/dbklik/0.PNG?url';
+import dbklikScreen1 from '../assets/dbklik/1.PNG?url';
+import dbklikScreen2 from '../assets/dbklik/2.PNG?url';
 import comparativeScreen1 from '../assets/comparaitive/1.png';
 import comparativeScreen2 from '../assets/comparaitive/2.png';
 import comparativeScreen3 from '../assets/comparaitive/3.png';
@@ -51,6 +54,7 @@ import siopScreen5 from '../assets/siop/5.png';
       'Improved checkout functionality by implementing local pickup workflows and automatic warehouse selection based on cart data.',
       'Integrated Laravel backend services with a Flutter mobile application and improved JSON deserialization and Provider-based checkout state management. '
     ],
+    gallery: [dbklikScreen0, dbklikScreen1, dbklikScreen2],
     color: '#6366f1',
     image: dbklik,
     createdAt: new Date('2025-07-02'),
