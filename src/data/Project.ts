@@ -1,6 +1,10 @@
 import type { Project } from '../models/Project';
 import comparative from '../assets/comparative.png';
 import majadigi from '../assets/majadigi.png';
+import majadigiScreen1 from '../assets/Majadigi/1.jpeg';
+import majadigiScreen2 from '../assets/Majadigi/2.jpeg';
+import majadigiScreen3 from '../assets/Majadigi/3.jpeg';
+import majadigiScreen4 from '../assets/Majadigi/4.jpeg';
 import cashier from '../assets/cashier.png';
 import bizzatrip from '../assets/bizzatrip.png';
 import emosque from '../assets/emosque.png';
@@ -77,6 +81,12 @@ import siopScreen5 from '../assets/siop/5.png';
       'Developed dedicated Provider-based API communication and state management for external healthcare services.',
       'Integrated multilingual localization supporting Indonesian, English, and Osing languages.',
       'Collaborated with cross-functional teams to implement, integrate, and refine mobile application features.'
+    ],
+    gallery: [
+      majadigiScreen1,
+      majadigiScreen2,
+      majadigiScreen3,
+      majadigiScreen4,
     ],
     color: '#06b6d4',
     image: majadigi,
